@@ -1,0 +1,13 @@
+node_modules/
+dist/
+build/
+out/
+win-unpacked/
+*.exe
+*.msi
+*.dll
+*.zip
+*.blockmap
+.env
+.DS_Store
+Thumbs.db

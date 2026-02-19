@@ -1,0 +1,92 @@
+{
+  "name": "cipher-schools-wrapper",
+  "version": "1.0.0",
+  "description": "Electron wrapper for CipherSchools",
+  "author": "Cipher Schools",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --publish never",
+    "dev": "electron . --enable-logging",
+    "build-portable": "build-portable.bat"
+
+  },
+  "devDependencies": {
+    "electron": "latest",
+    "electron-builder": "^26.8.1",
+    "nsis": "^0.0.0",
+    "sharp": "^0.34.5"
+  },
+  "build": {
+    "appId": "com.cipherschools.wrapper",
+    "productName": "Cipher Schools",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "index.html",
+      "styles.css",
+      "icon.ico"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Cipher Schools",
+      "artifactName": "${productName}-Setup-${version}.exe",
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico",
+      "installerHeaderIcon": "icon.ico"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.ico",
+      "category": "Utility"
+    },
+    "deb": {
+      "depends": [
+        "gconf2",
+        "gconf-service",
+        "libnotify4",
+        "libappindicator1",
+        "libxss1",
+        "libxss1",
+        "fonts-liberation"
+      ],
+      "afterInstall": "scripts/postinst",
+      "afterRemove": "scripts/postrm",
+      "artifactName": "${productName}-${version}-${arch}.deb"
+    }
+  }
+}

@@ -1,0 +1,104 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background: transparent;
+  overflow: hidden;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+}
+
+/* Navigation Bar */
+.navbar {
+  height: 48px;
+  background: #f3f3f3;
+  border-bottom: 1px solid #d0d0d0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  -webkit-app-region: drag;
+  user-select: none;
+}
+
+.navbar-brand {
+  color: #000;
+  font-size: 13px;
+  font-weight: 500;
+  -webkit-app-region: no-drag;
+  flex-shrink: 0;
+  margin-right: 16px;
+  cursor: default;
+}
+
+.navbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  -webkit-app-region: no-drag;
+  justify-content: space-between;
+}
+
+.control-group {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  background: #e8e8e8;
+  border: 1px solid #ccc;
+  color: #333;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+  transition: all 0.1s ease;
+  padding: 0;
+  font-weight: 500;
+}
+
+.icon-btn:hover {
+  background: #d9d9d9;
+  border-color: #b0b0b0;
+}
+
+.icon-btn:active {
+  background: #ccc;
+  border-color: #999;
+}
+
+.window-buttons {
+  margin-left: auto;
+}
+
+.icon-btn.close:hover {
+  background: #e81123;
+  border-color: #d60f0f;
+  color: #fff;
+}
+
+.icon-btn.close:active {
+  background: #c70707;
+}
+
+webview {
+  flex: 1;
+  width: 100%;
+}
